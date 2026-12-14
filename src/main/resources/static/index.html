@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Incidencias del centro</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 20px auto; padding: 0 10px; }
+        section { border: 1px solid #ccc; padding: 10px; margin-bottom: 15px; border-radius: 6px; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { border-bottom: 1px solid #ddd; padding: 4px; text-align: left; }
+        #mensaje { padding: 8px; border-radius: 4px; }
+        .error { background: #fdd; color: #900; }
+        .ok { background: #dfd; color: #060; }
+        .oculto { display: none; }
+    </style>
+</head>
+<body>
+<h1>Incidencias del centro</h1>
+<div id="mensaje"></div>
+
+<section id="zonaLogin">
+    <h2>Acceso</h2>
+    <input id="username" placeholder="Usuario">
+    <input id="password" type="password" placeholder="Contraseña">
+    <button onclick="login()">Iniciar sesión</button>
+    <button onclick="registrar()">Registrarse</button>
+</section>
+
+<div id="zonaApp" class="oculto">
+    <p>Conectado como <b id="quien"></b> (<span id="rol"></span>)
+        <button onclick="logout()">Cerrar sesión</button></p>
+
+    <section>
+        <h2>Nueva incidencia</h2>
+        <input id="titulo" placeholder="Título">
+        <input id="descripcion" placeholder="Descripción" size="50">
+        <button onclick="crearIncidencia()">Crear</button>
+    </section>
+
+    <section>
+        <h2>Incidencias</h2>
+        <button onclick="cargarIncidencias()">Recargar</button>
+        Ver por id: <input id="idBuscar" size="4"> <button onclick="verIncidencia()">Ver</button>
+        <pre id="detalle"></pre>
+        <table>
+            <thead><tr><th>Id</th><th>Título</th><th>Autor</th><th>Fecha</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="tablaIncidencias"></tbody>
+        </table>
+    </section>
+
+    <section id="zonaAdmin" class="oculto">
+        <h2>Usuarios (solo ADMIN)</h2>
+        <button onclick="cargarUsuarios()">Recargar</button>
+        <table>
+            <thead><tr><th>Id</th><th>Usuario</th><th>Rol</th><th>Cambiar rol</th></tr></thead>
+            <tbody id="tablaUsuarios"></tbody>
+        </table>
+    </section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
