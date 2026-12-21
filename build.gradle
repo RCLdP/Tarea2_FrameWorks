@@ -44,3 +44,8 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+// El frontend vive en /frontend; se copia al jar como static/ para que Spring lo sirva
+tasks.named('processResources') {
+    from('frontend') { into 'static' }
+}
