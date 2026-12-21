@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: incidencias
+    runtime: docker
+    plan: free
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase: { name: incidencias-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: incidencias-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: incidencias-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: incidencias-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: incidencias-db, property: password }
+
+databases:
+  - name: incidencias-db
+    plan: free
