@@ -25,7 +25,7 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**", "/error", "/h2-console/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/app.js").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/app.js", "/styles.css").permitAll()
                         .requestMatchers("/usuarios/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/incidencias/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/incidencias/*/estado").hasAnyRole("TECNICO", "ADMIN")

@@ -100,7 +100,12 @@ async function cargarIncidencias() {
                 ESTADOS.forEach(e => sel.add(new Option(e, e, false, e === i.estado)));
                 sel.onchange = () => cambiarEstado(i.id, sel.value);
                 tdEstado.appendChild(sel);
-            } else tdEstado.textContent = i.estado;
+            } else {
+                const badge = document.createElement('span');
+                badge.className = 'badge ' + i.estado;
+                badge.textContent = i.estado.replace('_', ' ');
+                tdEstado.appendChild(badge);
+            }
             tr.appendChild(tdEstado);
 
             const tdAcc = document.createElement('td');
@@ -108,7 +113,7 @@ async function cargarIncidencias() {
             ver.onclick = () => { document.getElementById('idBuscar').value = i.id; verIncidencia(); };
             tdAcc.appendChild(ver);
             if (tieneRol('ROLE_ADMIN')) {
-                const del = document.createElement('button'); del.textContent = 'Eliminar';
+                const del = document.createElement('button'); del.textContent = 'Eliminar'; del.className = 'peligro';
                 del.onclick = () => eliminar(i.id);
                 tdAcc.appendChild(del);
             }

@@ -1,0 +1,155 @@
+:root {
+    --fondo: #f1f4f9;
+    --tarjeta: #ffffff;
+    --texto: #1f2937;
+    --suave: #6b7280;
+    --borde: #e5e7eb;
+    --primario: #4f46e5;
+    --primario-hover: #4338ca;
+    --peligro: #dc2626;
+    --radio: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    background: linear-gradient(180deg, #e0e7ff 0, var(--fondo) 320px);
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 16px;
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: 2rem;
+    margin: 0 0 24px;
+    background: linear-gradient(90deg, var(--primario), #9333ea);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+h2 { font-size: 1.15rem; margin: 0 0 14px; }
+
+section {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(31, 41, 55, .06);
+}
+
+#zonaLogin { max-width: 420px; display: flex; flex-wrap: wrap; gap: 10px; }
+#zonaLogin h2 { width: 100%; margin-bottom: 4px; }
+#zonaLogin input { width: 100%; }
+
+input, select {
+    font: inherit;
+    padding: 9px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primario);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, .2);
+}
+#descripcion { flex: 1; min-width: 220px; }
+
+button {
+    font: inherit;
+    font-weight: 600;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primario);
+    color: #fff;
+    cursor: pointer;
+    transition: background .15s, transform .05s;
+}
+button:hover { background: var(--primario-hover); }
+button:active { transform: translateY(1px); }
+button:focus-visible { outline: 3px solid rgba(79, 70, 229, .4); outline-offset: 2px; }
+button.peligro { background: var(--peligro); }
+button.peligro:hover { background: #b91c1c; }
+td button { padding: 6px 12px; font-size: .85rem; margin-right: 6px; }
+
+/* Filas de controles dentro de cada tarjeta */
+section:has(#titulo) { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+section:has(#titulo) h2 { width: 100%; }
+.buscar { margin-left: 12px; color: var(--suave); }
+.buscar input { width: 70px; margin-left: 6px; }
+
+.barra {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 10px 16px;
+    margin: 0 0 20px;
+}
+.barra #rol { color: var(--suave); font-size: .9rem; }
+.barra button { margin-left: auto; background: #fff; color: var(--texto); border: 1px solid var(--borde); }
+.barra button:hover { background: var(--fondo); }
+
+table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: .95rem; }
+th {
+    text-align: left;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--suave);
+    padding: 10px;
+    border-bottom: 2px solid var(--borde);
+}
+td { padding: 10px; border-bottom: 1px solid var(--borde); }
+tbody tr:hover { background: #f8f9ff; }
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 600;
+}
+.badge.ABIERTA { background: #fee2e2; color: #b91c1c; }
+.badge.EN_PROCESO { background: #fef3c7; color: #92400e; }
+.badge.RESUELTA { background: #dcfce7; color: #166534; }
+
+#detalle:not(:empty) {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: .85rem;
+    overflow-x: auto;
+}
+
+#mensaje {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    max-width: 360px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+    z-index: 10;
+}
+#mensaje:empty { display: none; }
+.error { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--peligro); }
+.ok { background: #dcfce7; color: #166534; border-left: 4px solid #16a34a; }
+
+.oculto { display: none !important; }
+
+@media (max-width: 640px) {
+    table { display: block; overflow-x: auto; }
+    .buscar { margin: 8px 0 0; display: block; }
+}
